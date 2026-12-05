@@ -26,8 +26,8 @@ test:
 # is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
-    adapter: postgresql
-    encoding: unicode
+  adapter: postgresql
+  encoding: unicode
     url: <%= ENV["DATABASE_URL"] %>
     <<: *default
     database: storage/production.sqlite3
