@@ -1,0 +1,43 @@
+<h1>投稿一覧</h1>
+
+<h3>投稿を検索</h3>
+
+ <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+   <%= text_field_tag :search %>
+   <%= submit_tag '検索する'  %>
+<% end %>
+
+<% @tweets.each do |tweet| %>
+  <div>
+    <p><%= tweet.body %></p>
+
+ <% if user_signed_in? %>
+      <% if current_user.already_liked?(t) %>
+          <%= link_to tweet_like_path(t), tweet_id(t), method: :delete do %>
+              <p>いいねを取り消す</p><%= t.likes.count %>
+          <% end %>
+      <% else %>
+          <%= link_to tweet_likes_path(t), tweet_id(t), method: :post do %>
+              <p>いいね</p><%= t.likes.count %>
+          <% end %>
+      <% end %>
+  <% else %>
+      <p>いいねの数 = </p><%= t.likes.count %>
+  <% end %>
+
+    <%= link_to "詳細", tweet_path(tweet) %>
+    <%= link_to "編集", edit_tweet_path(tweet) %>
+
+    <%= button_to "削除", tweet_path(tweet),
+        method: :delete,
+        data: { turbo_confirm: "本当に削除しますか？" } %>
+  </div>
+<% end %>
+
+<%= month_calendar events: @calendar_tweets do |date, tweets| %>
+  <div>
+    <%= date.day %>
+  </div>
+<% end %>
+<%= link_to "新規投稿", new_tweet_path %>
+
